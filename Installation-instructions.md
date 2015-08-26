@@ -11,14 +11,16 @@ Vault uses AngularJS and Laravel 5.1 framework, so the server requirements are:
 
 ## Installing back-end and API
 
+### Prepare code and configuration
+
 1. Clone project into desired location. For this guide we will use `/var/www` as our root directory for storing files. Cloning can be done by running:
 
-    `git clone git@github.com:private-vault/vault.git /var/www/vault`
+    `$ git clone git@github.com:private-vault/vault.git /var/www/vault`
 
 
-2. Make `api/storage` inner folders and writable:
+2. Make `api/storage` inner folders writable:
 
-    `chmod 777 -R /var/www/vault/api/storage`
+    `$ chmod 777 -R /var/www/vault/api/storage/*`
 
 
 3. Create database and user for storing secrets. Vault can use any of the databases supported by [Laravel](http://laravel.com/docs/5.1/database), which are:
@@ -48,10 +50,15 @@ Vault uses AngularJS and Laravel 5.1 framework, so the server requirements are:
         
     **It is critical that you change** your `APP_KEY` and `JWT_SECRET` to random string which is 32 characters long!
 
+### Run database migrations and seeding
 
-5. @todo
-    Run migrations
-    Seed database
+5. To create database and seed it, run artisan command:
+
+    `$ php /var/www/vault/api/artisan migrate`
+    
+    `$ php /var/www/vault/api/artisan db:seed`
+
+6. @todo
     Clone front
     Create nginx config
     install https
