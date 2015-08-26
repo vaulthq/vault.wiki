@@ -58,8 +58,69 @@ Vault uses AngularJS and Laravel 5.1 framework, so the server requirements are:
     
     `$ php /var/www/vault/api/artisan db:seed`
 
-6. @todo
-    Clone front
-    Create nginx config
-    install https
-    test everything
+## Installing front-end 
+
+### Preparing code
+
+6. Front-end code is available at [vault-front-dist](https://github.com/private-vault/vault-front-dist), which can be cloned using:
+
+    `$ git clone git@github.com:private-vault/vault-front-dist.git /var/www/vault-front-dist`
+    
+### Configuring web server
+
+7. Backend and Frontend should be served via web server. We will use nginx, as it is lightweight and fast web server. 
+    As this is a web based application, use of SSL is highly advised. If you do not have a valid certificate, you can create and use your own - it is better than nothing.
+    
+    Example server configuration for nginx (`/etc/nginx/sites-enabled/vault`):
+ 
+        server {
+           listen          443 ssl;
+           server_name     vault.com; # your Vault domain
+        
+           set $vault_backend "/home/vault/vault/api/public"; # path of Vault backend public dir
+        
+           root /home/vault/vault-front-dist/dist; # path of this repository
+           index index.html;
+        
+           ssl on;
+           ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+           ssl_certificate /home/vault/vault.cert; # path of your SSL certificate
+           ssl_certificate_key /home/vault/vault.key; # path of your SSL key
+        
+           location /api {
+               root $vault_backend;
+               index index.php;
+               try_files $uri $uri/ /index.php?$args;
+           }
+        
+           location /internal {
+               root $vault_backend; 
+               index index.php;
+               try_files $uri $uri/ /index.php?$args;
+           }
+        
+           location / {
+               index index.html;
+               try_files $uri $uri/ /index.html;
+           }
+        
+           location ~ \.php$ {
+               include /etc/nginx/fastcgi_params;
+               fastcgi_pass 127.0.0.1:9000;
+               fastcgi_param SCRIPT_FILENAME $vault_backend/$fastcgi_script_name;
+               fastcgi_buffers 8 16k;
+               fastcgi_buffer_size 32k;
+               fastcgi_read_timeout 60s;
+           }
+        
+           location ~* \.(?:ico|css|js|jpe?g|JPG|png|svg|woff)$ {
+               expires 365d;
+           }
+        }
+
+    This assumes that your php-fpm server is listening on `127.0.0.1:9000`, not default unix socket.
+
+After restarting nginx service you should be able to access Vault via browser, and login with credentials:
+
+    Username: admin
+    Password: admin
