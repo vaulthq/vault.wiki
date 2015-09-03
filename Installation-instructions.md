@@ -15,7 +15,7 @@ Vault uses AngularJS and Laravel 5.1 framework, so the server requirements are:
 
 1. Clone project into desired location. For this guide we will use `/var/www` as our root directory for storing files. Cloning can be done by running:
 
-    `$ git clone git@github.com:private-vault/vault.git /var/www/vault`
+    `$ git clone https://github.com/private-vault/vault.git /var/www/vault`
 
 
 2. Make `api/storage` inner folders writable:
@@ -50,9 +50,17 @@ Vault uses AngularJS and Laravel 5.1 framework, so the server requirements are:
         
     **It is critical that you change** your `APP_KEY` and `JWT_SECRET` to random string which is 32 characters long!
 
+### Installing dependancies via Composer
+
+For this step, you have to have Composer installer. Installation instructions can be found here: [https://getcomposer.org/download/](https://getcomposer.org/download/)
+
+5. Install PHP dependancies by running:
+
+    `$ cd /var/www/vault/api; composer install`
+
 ### Run database migrations and seeding
 
-5. To create database and seed it, run artisan command:
+6. To create database and seed it, run artisan command:
 
     `$ php /var/www/vault/api/artisan migrate`
     
@@ -62,13 +70,13 @@ Vault uses AngularJS and Laravel 5.1 framework, so the server requirements are:
 
 ### Preparing code
 
-6. Front-end code is available at [vault-front-dist](https://github.com/private-vault/vault-front-dist), which can be cloned using:
+7. Front-end code is available at [vault-front-dist](https://github.com/private-vault/vault-front-dist), which can be cloned using:
 
-    `$ git clone git@github.com:private-vault/vault-front-dist.git /var/www/vault-front-dist`
+    `$ git clone https://github.com/private-vault/vault-front-dist.git /var/www/vault-front-dist`
     
 ### Configuring web server
 
-7. Backend and Frontend should be served via web server. We will use nginx, as it is lightweight and fast web server. 
+8. Backend and Frontend should be served via web server. We will use nginx, as it is lightweight and fast web server. 
     As this is a web based application, use of SSL is highly advised. If you do not have a valid certificate, you can create and use your own - it is better than nothing.
     
     Example server configuration for nginx (`/etc/nginx/sites-enabled/vault`):
@@ -77,15 +85,15 @@ Vault uses AngularJS and Laravel 5.1 framework, so the server requirements are:
            listen          443 ssl;
            server_name     vault.com; # your Vault domain
         
-           set $vault_backend "/home/vault/vault/api/public"; # path of Vault backend public dir
+           set $vault_backend "/var/www/vault/api/public"; # path of Vault backend public dir
         
-           root /home/vault/vault-front-dist/dist; # path of this repository
+           root /var/www/vault-front-dist/dist; # path of this repository
            index index.html;
         
            ssl on;
            ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
-           ssl_certificate /home/vault/vault.cert; # path of your SSL certificate
-           ssl_certificate_key /home/vault/vault.key; # path of your SSL key
+           ssl_certificate /var/www/vault.cert; # path of your SSL certificate
+           ssl_certificate_key /var/www/vault.key; # path of your SSL key
         
            location /api {
                root $vault_backend;
