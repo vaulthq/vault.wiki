@@ -1,1 +1,1 @@
-Welcome to the vault wiki!
+[Installation instructions](https://github.com/private-vault/vault/wiki/Installation-instructions)
