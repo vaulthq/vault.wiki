@@ -4,6 +4,7 @@ Vault uses AngularJS and Laravel 5.1 framework, so the server requirements are:
 
 * **PHP** > 5.5.9
 * **OpenSSL** PHP Extension
+* **Mcrypt** PHP Extension
 * **PDO** PHP Extension
 * Mbstring PHP Extension
 * Tokenizer PHP Extension
