@@ -67,6 +67,22 @@ For this step, you have to have Composer installer. Installation instructions ca
     
     `$ php /var/www/vault/api/artisan db:seed`
 
+7. Generating RSA keys
+
+To generate master RSA key, which will be used for changing user passwords, run artisan command:
+
+     `$ php /var/www/vault/api/artisan key:generate:master`
+
+Remember to write down generated master key. If you want more security, move master private key out of the server to secure place. (key is stored at `storage/keys/master.pri`).
+
+Then, create RSA keys for already exisiting users (type `no` when asked if you want specific user):
+
+    `$ php /var/www/vault/api/artisan key:generate:user`
+
+After keys are generated, we have to encrypt already existing secrets using them. Run command:
+
+    `$ php /var/www/vault/api/artisan migrate:old`
+
 ## Installing front-end 
 
 ### Preparing code
@@ -133,3 +149,4 @@ After restarting nginx service you should be able to access Vault via browser, a
 
     Username: admin
     Password: admin
+
