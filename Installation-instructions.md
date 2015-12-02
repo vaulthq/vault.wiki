@@ -79,6 +79,8 @@ Then, create RSA keys for already exisiting users (type `no` when asked if you w
 
     `$ php /var/www/vault/api/artisan key:generate:user`
 
+Copy generated user passwords, which have been printed in the console. You will be able to change them later.
+
 After keys are generated, we have to encrypt already existing secrets using them. Run command:
 
     `$ php /var/www/vault/api/artisan migrate:old`
@@ -87,13 +89,13 @@ After keys are generated, we have to encrypt already existing secrets using them
 
 ### Preparing code
 
-7. Front-end code is available at [vault-front-dist](https://github.com/private-vault/vault-front-dist), which can be cloned using:
+8. Front-end code is available at [vault-front-dist](https://github.com/private-vault/vault-front-dist), which can be cloned using:
 
     `$ git clone https://github.com/private-vault/vault-front-dist.git /var/www/vault-front-dist`
     
 ### Configuring web server
 
-8. Backend and Frontend should be served via web server. We will use nginx, as it is lightweight and fast web server. 
+9. Backend and Frontend should be served via web server. We will use nginx, as it is lightweight and fast web server. 
     As this is a web based application, use of SSL is highly advised. If you do not have a valid certificate, you can create and use your own - it is better than nothing.
     
     Example server configuration for nginx (`/etc/nginx/sites-enabled/vault`):
@@ -148,5 +150,5 @@ After keys are generated, we have to encrypt already existing secrets using them
 After restarting nginx service you should be able to access Vault via browser, and login with credentials:
 
     Username: admin
-    Password: admin
+    Password: (printed in step #7)
 
