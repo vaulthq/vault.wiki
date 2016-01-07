@@ -7,7 +7,6 @@ Vault uses AngularJS and Laravel 5.1 framework, so the server requirements are:
 * **Mcrypt** PHP Extension
 * **PDO** PHP Extension
 * Mbstring PHP Extension
-* Tokenizer PHP Extension
 * Web server (**nginx**)
 
 ## Installing back-end and API
@@ -16,12 +15,12 @@ Vault uses AngularJS and Laravel 5.1 framework, so the server requirements are:
 
 1. Clone project into desired location. For this guide we will use `/var/www` as our root directory for storing files. Cloning can be done by running:
 
-    `$ git clone https://github.com/private-vault/vault.git /var/www/vault`
+    `git clone https://github.com/private-vault/vault.git /var/www/vault`
 
 
 2. Make `api/storage` inner folders writable:
 
-    `$ chmod 777 -R /var/www/vault/api/storage/*`
+    `chmod 777 -R /var/www/vault/api/storage/*`
 
 
 3. Create database and user for storing secrets. Vault can use any of the databases supported by [Laravel](http://laravel.com/docs/5.1/database), which are:
@@ -57,33 +56,33 @@ For this step, you have to have Composer installer. Installation instructions ca
 
 5. Install PHP dependancies by running:
 
-    `$ cd /var/www/vault/api; composer install`
+    `cd /var/www/vault/api; composer install`
 
 ### Run database migrations and seeding
 
 6. To create database and seed it, run artisan command:
 
-    `$ php /var/www/vault/api/artisan migrate`
+    `php /var/www/vault/api/artisan migrate`
     
-    `$ php /var/www/vault/api/artisan db:seed`
+    `php /var/www/vault/api/artisan db:seed`
 
 7. Generating RSA keys
 
 To generate master RSA key, which will be used for changing user passwords, run artisan command:
-
-     `$ php /var/www/vault/api/artisan key:generate:master`
+    
+    php /var/www/vault/api/artisan key:generate:master
 
 Remember to write down generated master key. If you want more security, move master private key out of the server to secure place. (key is stored at `storage/keys/master.pri`).
 
 Then, create RSA keys for already exisiting users (type `no` when asked if you want specific user):
 
-    `$ php /var/www/vault/api/artisan key:generate:user`
+    php /var/www/vault/api/artisan key:generate:users
 
 Copy generated user passwords, which have been printed in the console. You will be able to change them later.
 
 After keys are generated, we have to encrypt already existing secrets using them. Run command:
 
-    `$ php /var/www/vault/api/artisan migrate:old`
+    php /var/www/vault/api/artisan migrate:old
 
 ## Installing front-end 
 
@@ -91,7 +90,7 @@ After keys are generated, we have to encrypt already existing secrets using them
 
 8. Front-end code is available at [vault-front-dist](https://github.com/private-vault/vault-front-dist), which can be cloned using:
 
-    `$ git clone https://github.com/private-vault/vault-front-dist.git /var/www/vault-front-dist`
+    `git clone https://github.com/private-vault/vault-front-dist.git /var/www/vault-front-dist`
     
 ### Configuring web server
 
@@ -150,5 +149,5 @@ After keys are generated, we have to encrypt already existing secrets using them
 After restarting nginx service you should be able to access Vault via browser, and login with credentials:
 
     Username: admin
-    Password: (printed in step #7)
+    Password: (printed in step #7, or if it was not: `admin`)
 
